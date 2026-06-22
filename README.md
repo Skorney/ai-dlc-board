@@ -29,7 +29,7 @@ This board currently covers **Inception and Construction**, along with the readi
 Anything in any column can stall, so these are tags — the card keeps its true phase. Together they answer one question: **if a card isn't moving, why?** Use at most one waiting-reason tag at a time, and remove it the moment the cause clears.
 
 - **Blocked** *(red)* — cannot proceed due to an external factor (dependency, environment, third party). Pair with a short reason. *Next action: whoever owns the dependency.*
-- **Needs clarification** *(blue)* — awaiting a human decision. This is the heart of the AI-DLC loop (AI defers the call to a human), so it is a normal, frequent state — kept separate from `Blocked` so the blocked metric stays meaningful and clarification turnaround can be tracked on its own. *Next action: the person who owes the answer.*
+- **Needs clarification** *(blue)* — awaiting a human decision before work can continue. AI-DLC aims to minimize human-to-human friction, so this is a state to keep short and reduce over time — not a normal resting place. Kept separate from `Blocked` so the blocked metric stays meaningful and clarification turnaround can be tracked on its own. *Next action: the person who owes the answer.*
 - **Review scheduled** *(amber)* — the card has reached a review column (UI/UX feedback or QA feedback) but the review has not happened yet; a session is booked (later today or the next day). Separates "waiting for a scheduled review" from work actively under review, so a card sitting idle before its meeting doesn't look stalled. Amber marks it as a tracked **inefficiency** — idle queue time waiting for a review slot; a build-up of amber cards signals a review-scheduling bottleneck to fix. *Next action: the booked review session.*
 
 ## How a User Story moves through the board
@@ -37,7 +37,7 @@ Anything in any column can stall, so these are tags — the card keeps its true 
 A User Story travels left to right, one column at a time. Each transition has a clear trigger:
 
 1. **New → Vis/Tech docs ready** — the team commits to the User Story and prepares its two input artifacts (Vision + Technical Environment docs). When both are written and reviewed, the card advances.
-2. **Vis/Tech docs ready → Inception** — the Definition-of-Ready gate is met. The card enters Mob Elaboration, where AI drafts requirements and stories and the team resolves the open questions captured in the Vision doc.
+2. **Vis/Tech docs ready → Inception** — the Definition-of-Ready gate is met. The card enters Mob Elaboration, where AI drafts requirements and raises its own clarifying questions; the team resolves these together with the open questions captured in the Vision doc.
 3. **Inception → Construction** — requirements and stories are agreed and blocking questions resolved. The card enters Mob Construction, where AI proposes architecture, code and tests with the team validating technical decisions.
 4. **Construction → UI/UX feedback** — code and tests are complete and meet standards. The build goes for human review of the interface and experience.
 5. **UI/UX feedback → QA feedback** — UI/UX is approved (any change requests are handled first). The card moves to quality validation and testing.
