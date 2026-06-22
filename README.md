@@ -12,6 +12,9 @@ AI-DLC organizes delivery into three phases, driven by a repeating loop: AI crea
 
 This board currently covers **Inception and Construction**, along with the readiness gate and the human-validation reviews surrounding them, visible from left to right.
 
+![ai-dlc-board](images/ai-dlc-board.png)
+
+
 ## Column definitions
 
 | Column | Purpose | Entry criteria | Exit criteria | Target time (approx.) |
